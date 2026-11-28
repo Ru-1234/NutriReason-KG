@@ -3,6 +3,10 @@ Knowledge-grounded advisory system for health-constrained dietary planning (AI-3
 
 Iteration 1 = ontology + RDF knowledge graph + SPARQL + symbolic rules. Iteration 2 = link prediction (PyKEEN), a KG-grounded LLM app and an LLM-only vs KG-grounded evaluation.
 
+## Demo video
+
+▶ **[Watch the 3–5 minute demonstration (Google Drive)](https://drive.google.com/file/d/1Mpqh_K3ebIQO9KjlcuHim3WxUbskyMRz/view?usp=sharing)**: the Streamlit app answering questions with retrieved KG evidence, plus a question with insufficient evidence. Details are in [DEMO.md](DEMO.md).
+
 ## Repository layout
 | Folder | Content |
 |---|---|
