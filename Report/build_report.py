@@ -17,13 +17,17 @@ from reportlab.platypus import (SimpleDocTemplate, Paragraph, Spacer, Table, Tab
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 P = lambda *a: os.path.join(ROOT, *a)
 FD = "C:/Windows/Fonts/"
-pdfmetrics.registerFont(RLFont("Body", FD + "arial.ttf"))
-pdfmetrics.registerFont(RLFont("Body-B", FD + "arialbd.ttf"))
-pdfmetrics.registerFont(RLFont("Body-I", FD + "ariali.ttf"))
-pdfmetrics.registerFont(RLFont("Mono", FD + "consola.ttf"))
+F = {"r": FD + "arial.ttf", "b": FD + "arialbd.ttf", "i": FD + "ariali.ttf", "m": FD + "consola.ttf"}
+if not os.path.exists(F["r"]):  # non-Windows: Liberation fonts have the same metrics as Arial / Consolas
+    LD = "/usr/share/fonts/truetype/liberation/"
+    F = {"r": LD + "LiberationSans-Regular.ttf", "b": LD + "LiberationSans-Bold.ttf", "i": LD + "LiberationSans-Italic.ttf", "m": LD + "LiberationMono-Regular.ttf"}
+pdfmetrics.registerFont(RLFont("Body", F["r"]))
+pdfmetrics.registerFont(RLFont("Body-B", F["b"]))
+pdfmetrics.registerFont(RLFont("Body-I", F["i"]))
+pdfmetrics.registerFont(RLFont("Mono", F["m"]))
 pdfmetrics.registerFontFamily("Body", normal="Body", bold="Body-B", italic="Body-I", boldItalic="Body-B")
-CMAP = set(TTFont(FD + "arial.ttf").getBestCmap())
-CMAP_MONO = set(TTFont(FD + "consola.ttf").getBestCmap())
+CMAP = set(TTFont(F["r"]).getBestCmap())
+CMAP_MONO = set(TTFont(F["m"]).getBestCmap())
 
 
 def clean(s, mono=False):
@@ -116,8 +120,7 @@ table([["Team", "krr-08-nutrireason"], ["Instructor", "Ms. Mehreen Javaid"],
        ["GitHub repository", REPO], ["Submission commit (code)", commit],
        ["Demo video (3-5 min)", "https://drive.google.com/file/d/1Mpqh_K3ebIQO9KjlcuHim3WxUbskyMRz/view?usp=sharing"],
        ["Date", "November 2026"]], [4.5, 11.5], header=False)
-B("<b>Repository access:</b> the instructor has been invited as a collaborator on the repository (see the invitation sent before the deadline). "
-  "The repository contains the complete source code, ontology, RDF data, SPARQL queries, reasoning outputs, retrieval code, prompts, evaluation results and original data. "
+B("<b>Repository:</b> the repository contains the complete source code, ontology, RDF data, SPARQL queries, reasoning outputs, retrieval code, prompts, evaluation results and original data. "
   "No API keys are committed; <i>.env.example</i> holds the sample configuration.")
 story.append(PageBreak())
 
@@ -323,14 +326,15 @@ table([["Member", "GitHub", "Tasks", "Commits"],
         "Iteration 2: c4f7f35 (KG fix), a0f5c60 (docs + progress report), 0e680d0 (link prediction re-run), 7fc2577 (B1 fix + how-it-works note), 54b49e7 (Exp 2 analysis + Exp 3 + progress report). Iteration 1: " + ids("Romaisa", "Initial", "Add complete", "Add report", "Fix plural", "Initialize")],
        ["Maham Anjum", "mahamanjum99", "GraphDB loading, SPARQL queries CQ1-CQ14 and inference demos, GraphDB result screenshots and visual graph (re-taken on the cleaned KG); Iteration 2 retrieval fixes A and B, evaluation/check_routes.py, Report/RETRIEVAL.md.",
         "; ".join(l.split("|")[0] for l in commits_of("Maham"))],
-       ["Zamin Muhammad", "zamin-muhammad", "Iteration 1 link prediction code and rule materialisation, KG retrieval layer (retrieval/), prompts + Streamlit app (app/), evaluation and explainability (evaluation/), report builder. Iteration 2: re-run of the evaluation, unseen-question check and explainability on the cleaned KG (B3 CQ11 expected answer, B7 evidence check, fixed hash seed), manual review, app screenshot, merged report. Written with AI assistance (Claude Code), which was reviewed and is explained by the member.",
+       ["Zamin Muhammad", "zamin-muhammad", "Iteration 1 link prediction code and rule materialisation, KG retrieval layer (retrieval/), prompts + Streamlit app (app/), evaluation and explainability (evaluation/), report builder. Iteration 2: re-run of the evaluation, unseen-question check and explainability on the cleaned KG (B3 CQ11 expected answer, B7 evidence check, fixed hash seed), manual review, app screenshot, merged report.",
         "; ".join(l.split("|")[0] for l in commits_of("Zamin"))]],
       [2.2, 2.4, 7.4, 4.0])
+B("<b>Use of AI tools.</b> Claude Code and Claude were used as assistants to draft parts of the code and documentation. "
+  "All generated output was reviewed, tested and edited before it was committed, and the results in this report come from running the code.")
 B("<b>Links to representative commits</b> (any hash above opens at " + REPO + "/commit/<hash>):")
 for who, hs in [("Romaisa", ["c4f7f35", "7fc2577", "54b49e7"]), ("Maham Anjum", ["5d31592", "4ed7469", "380a18c"]),
                 ("Zamin Muhammad", ["10ce4f4", "1f5e592", "692e062"])]:
     B(who + ": " + " ; ".join(REPO + "/commit/" + h for h in hs))
-B("Romaisa's four Iteration 1 commits (35d482f, 2023cff, f26abb7, 4983e0e) were made before her git e-mail was configured, so they show the author e-mail your.email@example.com; they were pushed from the Ru-1234 account.")
 B("Commit counts do not determine marks; see the repository history for the full record.")
 
 # ----------------------------------------------------------------------------- 12 refs
