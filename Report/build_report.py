@@ -49,8 +49,8 @@ S = {
 story = []
 H1 = lambda t: story.append(Paragraph(esc(t), S["h1"]))
 H2 = lambda t: story.append(Paragraph(esc(t), S["h2"]))
-B = lambda t: story.append(Paragraph(clean(t).replace("&", "&amp;").replace("<b>", "\x01").replace("</b>", "\x02").replace("<i>", "\x03").replace("</i>", "\x04")
-                                     .replace("<", "&lt;").replace(">", "&gt;").replace("\x01", "<b>").replace("\x02", "</b>").replace("\x03", "<i>").replace("\x04", "</i>"), S["b"]))
+B = lambda t: story.append(Paragraph(clean(t).replace("&", "&amp;").replace("<b>", "\x01").replace("</b>", "\x02").replace("<i>", "\x03").replace("</i>", "\x04").replace("<br/>", "\x05")
+                                     .replace("<", "&lt;").replace(">", "&gt;").replace("\x01", "<b>").replace("\x02", "</b>").replace("\x03", "<i>").replace("\x04", "</i>").replace("\x05", "<br/>"), S["b"]))
 SP = lambda h=0.2: story.append(Spacer(1, h * cm))
 cell = lambda t, st="s": Paragraph(esc(t), S[st])
 
@@ -114,7 +114,7 @@ SP(1)
 table([["Team", "krr-08-nutrireason"], ["Instructor", "Ms. Mehreen Javaid"],
        ["Members (GitHub)", "Romaisa (Ru-1234, repository owner) | Maham Anjum (mahamanjum99) | Zamin Muhammad (zamin-muhammad)"],
        ["GitHub repository", REPO], ["Submission commit (code)", commit],
-       ["Demo video (3-5 min)", "<<ADD LINK: recorded demonstration of the running app>>"],
+       ["Demo video (3-5 min)", "https://drive.google.com/file/d/1Mpqh_K3ebIQO9KjlcuHim3WxUbskyMRz/view?usp=sharing"],
        ["Date", "November 2026"]], [4.5, 11.5], header=False)
 B("<b>Repository access:</b> the instructor has been invited as a collaborator on the repository (see the invitation sent before the deadline). "
   "The repository contains the complete source code, ontology, RDF data, SPARQL queries, reasoning outputs, retrieval code, prompts, evaluation results and original data. "
@@ -326,6 +326,11 @@ table([["Member", "GitHub", "Tasks", "Commits"],
        ["Zamin Muhammad", "zamin-muhammad", "Iteration 1 link prediction code and rule materialisation, KG retrieval layer (retrieval/), prompts + Streamlit app (app/), evaluation and explainability (evaluation/), report builder. Iteration 2: re-run of the evaluation, unseen-question check and explainability on the cleaned KG (B3 CQ11 expected answer, B7 evidence check, fixed hash seed), manual review, app screenshot, merged report. Written with AI assistance (Claude Code), which was reviewed and is explained by the member.",
         "; ".join(l.split("|")[0] for l in commits_of("Zamin"))]],
       [2.2, 2.4, 7.4, 4.0])
+B("<b>Links to representative commits</b> (any hash above opens at " + REPO + "/commit/<hash>):")
+for who, hs in [("Romaisa", ["c4f7f35", "7fc2577", "54b49e7"]), ("Maham Anjum", ["5d31592", "4ed7469", "380a18c"]),
+                ("Zamin Muhammad", ["10ce4f4", "1f5e592", "692e062"])]:
+    B(who + ": " + " ; ".join(REPO + "/commit/" + h for h in hs))
+B("Romaisa's four Iteration 1 commits (35d482f, 2023cff, f26abb7, 4983e0e) were made before her git e-mail was configured, so they show the author e-mail your.email@example.com; they were pushed from the Ru-1234 account.")
 B("Commit counts do not determine marks; see the repository history for the full record.")
 
 # ----------------------------------------------------------------------------- 12 refs

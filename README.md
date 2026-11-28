@@ -19,6 +19,9 @@ Iteration 1 = ontology + RDF knowledge graph + SPARQL + symbolic rules. Iteratio
 | `app/` | `llm.py` (prompts + Groq client), `streamlit_app.py` (UI) |
 | `evaluation/` | `run_eval.py` (10 CQ, LLM-only vs grounded), `unseen_check.py`, `check_routes.py` (retrieval regression check, no LLM), `results/` |
 
+## Data
+The original data is in `Dataset/`: D1 allergens (Kaggle "Food: Allergens and Allergies"), D2 dish ingredients (Kaggle "Food Ingredients and Allergens"), D3 USDA National Nutrient Database extract, D4 curated guideline rules (WHO, ADA, NIH). Cleaning and the CSV -> RDF mapping are described in `Report/DATA_PIPELINE.md`.
+
 ## Setup
 ```bash
 pip install -r requirements.txt
@@ -32,12 +35,17 @@ python RDF_Knowledge_Graph/build_kg.py --data-dir Dataset --out RDF_Knowledge_Gr
 python reasoning/materialize.py            # run rules -> RDF_Knowledge_Graph/inferred.ttl (7,609 inferred triples)
 python run_all_queries.py                  # all SPARQL queries offline (rdflib), CSVs in Results/
 python reasoning/link_prediction.py        # TransE / RotatE, writes reasoning/results/
+python reasoning/exp2_analysis.py          # Exp 2 (unsafeFor) leakage analysis
+python reasoning/exp3_completion.py        # Exp 3: predicted allergens for foods with none (PREDICTION only)
 python retrieval/retriever.py "Why is Almond Cookies unsafe?"   # prints the retrieval JSON
 python evaluation/check_routes.py --save after   # one line per question; compares the 10 CQ lines with routes_before.txt
 streamlit run app/streamlit_app.py         # the app
 python evaluation/run_eval.py              # 10-CQ comparison -> evaluation/results/
 python evaluation/unseen_check.py          # extra unseen questions
+python evaluation/explainability.py        # 3 explainability examples -> evaluation/results/explainability.md
+python Report/build_report.py --commit <hash>   # rebuild Report/NutriReason_KG_Report.pdf (uses Windows fonts in C:/Windows/Fonts)
 ```
+`run_eval.py`, `explainability.py` and `check_routes.py` restart themselves with `PYTHONHASHSEED=0` so the retrieved context is reproducible.
 GraphDB: load `Ontology/nutrireason_tbox.ttl` + `RDF_Knowledge_Graph/abox.ttl`, then run `Ontology/rules_graphdb.ru` (as in Iteration 1). The Python retriever reproduces the same explicit/inferred split with rdflib.
 
 ## Provenance labels

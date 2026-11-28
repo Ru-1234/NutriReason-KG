@@ -4,3 +4,7 @@ pykeen
 torch
 streamlit
 requests
+# only needed for Report/build_report.py
+reportlab
+pillow
+fonttools
