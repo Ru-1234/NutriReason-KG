@@ -31,5 +31,5 @@ launch the app.
 | Member | Roll no. | GitHub |
 | --- | --- | --- |
 | Muhammad Zamin | 24i-0002 | [zamin-muhammad](https://github.com/zamin-muhammad) |
-| Romaisa Ishaq | 24i-0061 | [Ru-1234](https://github.com/Ru-1234) |
+| Romaisa | 24i-0061 | [Ru-1234](https://github.com/Ru-1234) |
 | Maham Anjum | 24i-0053 | [mahamanjum99](https://github.com/mahamanjum99) |
